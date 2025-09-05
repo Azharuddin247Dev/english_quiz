@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>English Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-01S3VFD6YR');
+  </script>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>English Quiz App</h1>
+      <div class="small">Local-only • Saves leaderboard to browser</div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <section class="card" id="setupCard">
+          <h2 style="margin-top:0">Setup</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div>
+              <label for="numTeams">Number of teams</label>
+              <select id="numTeams">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+            <div>
+              <label for="timePerQ">Seconds per question</label>
+              <input id="timePerQ" type="text" value="20">
+            </div>
+          </div>
+
+          <div id="teamNamesArea" style="margin-top:10px"></div>
+
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <button id="startBtn">Start Quiz</button>
+            <button id="editQsBtn" class="ghost">Edit Questions</button>
+            <button id="resetLbBtn" class="ghost">Reset Leaderboard</button>
+          </div>
+        </section>
+
+        <section class="card" id="quizCard" style="display:none;margin-top:12px">
+          <div class="meta">
+            <div class="small">Team: <strong id="currentTeamName"></strong></div>
+            <div class="small">Time left: <strong id="timer">--</strong>s</div>
+          </div>
+
+          <div class="question-box" style="margin-top:10px">
+            <h3 id="qText">Question appears here</h3>
+            <div class="choices" id="choices"></div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div class="small">Question <span id="qIndex">0</span> / <span id="qTotal">0</span></div>
+            <div style="display:flex;gap:8px">
+              <button id="skipBtn" class="ghost">Skip</button>
+              <button id="nextBtn" class="ghost">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="editCard" style="display:none;margin-top:12px">
+          <h2 style="margin-top:0">Edit Questions</h2>
+          <div class="small">You can add / remove questions. The app comes with a few sample English questions.</div>
+          <div style="margin-top:10px">
+            <label>Question</label>
+            <input id="newQText" type="text">
+            <label style="margin-top:8px">Choices (comma separated)</label>
+            <input id="newChoices" type="text" placeholder="option1, option2, option3, option4">
+            <label style="margin-top:8px">Correct choice (0-based index)</label>
+            <input id="newCorrect" type="text" value="0">
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="addQBtn">Add question</button>
+              <button id="doneEditBtn" class="ghost">Done</button>
+            </div>
+          </div>
+
+          <div class="leaderboard" style="margin-top:12px">
+            <h3 style="margin:8px 0">Questions (click to remove)</h3>
+            <div id="questionsList" style="display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Teams</h3>
+          <div class="teams-list" id="teamsList"></div>
+
+          <div class="leaderboard" style="margin-top:12px">
+            <h3 style="margin:8px 0">Leaderboard</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Team</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- <div class="card" style="margin-top:12px">
+          <h3 style="margin-top:0">Quiz Info</h3>
+          <div class="small">Total Questions: <strong id="totalQsSpan">0</strong></div>
+          <div class="small">Mode: <strong>Team rotate</strong></div>
+          <div style="margin-top:10px">
+            <button id="exportBtn" class="ghost">Export Questions (JSON)</button>
+            <button id="importBtn" class="ghost">Import Questions</button>
+          </div>
+        </div> -->
+      </aside>
+    </div>
+
+    <footer class="small">Made with ❤️ — edit questions and save locally. Refresh will keep leaderboard and questions.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
