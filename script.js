@@ -226,7 +226,7 @@ const DEFAULT_QUESTIONS = [
     "correct": 1
   },
   {
-    "q": "Fill in the blank: 'He ____ to the market now.'",
+    "q": "Fill in the blank: 'He is ____ to the market now.'",
     "choices": ["go", "goes", "going", "gone"],
     "correct": 2
   },
